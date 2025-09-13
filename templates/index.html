@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}Home - SIWES Reporting System{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="text-center mb-5">
+                <h1 class="display-4 text-primary">
+                    <i class="fas fa-graduation-cap me-3"></i>
+                    SIWES Reporting System
+                </h1>
+                <p class="lead text-muted">
+                    Student Industrial Work Experience Scheme Digital Reporting Platform
+                </p>
+                <p class="text-success">
+                    <i class="fas fa-check-circle me-2"></i>
+                    <strong>System Status: Online and Ready!</strong>
+                </p>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-3">
+                    <div class="card h-100 text-center stats-card">
+                        <div class="card-body">
+                            <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">For Students</h5>
+                            <p class="card-text">
+                                Submit daily log entries, track your SIWES progress, and communicate with supervisors.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 text-center stats-card">
+                        <div class="card-body">
+                            <i class="fas fa-user-tie fa-3x text-success mb-3"></i>
+                            <h5 class="card-title">Industry Supervisors</h5>
+                            <p class="card-text">
+                                Review student submissions, provide feedback, and monitor on-site progress.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 text-center stats-card">
+                        <div class="card-body">
+                            <i class="fas fa-chalkboard-teacher fa-3x text-info mb-3"></i>
+                            <h5 class="card-title">School Supervisors</h5>
+                            <p class="card-text">
+                                Monitor academic progress, review reports, and provide academic guidance.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 text-center stats-card">
+                        <div class="card-body">
+                            <i class="fas fa-chart-line fa-3x text-warning mb-3"></i>
+                            <h5 class="card-title">ITF Supervisors</h5>
+                            <p class="card-text">
+                                System oversight, analytics, and comprehensive reporting.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% if not current_user.is_authenticated %}
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <h5 class="card-title mb-4">Get Started</h5>
+                            <div class="d-grid gap-2">
+                                <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Login
+                                </a>
+                                <a href="{{ url_for('register') }}" class="btn btn-outline-primary btn-lg">
+                                    <i class="fas fa-user-plus me-2"></i>Register
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Welcome back, {{ current_user.name }}!</h5>
+                            <p class="card-text">
+                                <span class="badge bg-primary">{{ current_user.role.name }}</span>
+                            </p>
+                            <div class="d-grid">
+                                {% if current_user.role.name == 'Student' %}
+                                    <a href="{{ url_for('student_dashboard') }}" class="btn btn-primary">
+                                        <i class="fas fa-tachometer-alt me-2"></i>Go to Student Dashboard
+                                    </a>
+                                {% elif current_user.role.name in ['Industry Supervisor', 'School Supervisor'] %}
+                                    <a href="{{ url_for('supervisor_dashboard') }}" class="btn btn-primary">
+                                        <i class="fas fa-tachometer-alt me-2"></i>Go to Supervisor Dashboard
+                                    </a>
+                                {% elif current_user.role.name == 'ITF Supervisor' %}
+                                    <a href="{{ url_for('itf_dashboard') }}" class="btn btn-primary">
+                                        <i class="fas fa-tachometer-alt me-2"></i>Go to ITF Dashboard
+                                    </a>
+                                {% elif current_user.role.name == 'Admin' %}
+                                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-primary">
+                                        <i class="fas fa-tachometer-alt me-2"></i>Go to Admin Dashboard
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="fas fa-info-circle me-2"></i>About SIWES
+                            </h5>
+                            <p class="card-text">
+                                The Student Industrial Work Experience Scheme (SIWES) is a hands-on learning program 
+                                that provides students with practical experience in their field of study. This digital 
+                                platform streamlines the reporting process, making it easier for students to document 
+                                their experiences and for supervisors to provide guidance and feedback.
+                            </p>
+                            <div class="row mt-3">
+                                <div class="col-md-4">
+                                    <h6><i class="fas fa-check text-success me-2"></i>Features</h6>
+                                    <ul class="list-unstyled">
+                                        <li>• Daily log entry submission</li>
+                                        <li>• Real-time supervisor feedback</li>
+                                        <li>• Progress tracking</li>
+                                        <li>• Document management</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6><i class="fas fa-users text-primary me-2"></i>User Roles</h6>
+                                    <ul class="list-unstyled">
+                                        <li>• Students</li>
+                                        <li>• Industry Supervisors</li>
+                                        <li>• School Supervisors</li>
+                                        <li>• ITF Supervisors</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6><i class="fas fa-shield-alt text-info me-2"></i>Security</h6>
+                                    <ul class="list-unstyled">
+                                        <li>• Secure authentication</li>
+                                        <li>• Role-based access</li>
+                                        <li>• Data encryption</li>
+                                        <li>• Audit trails</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
